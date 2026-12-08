@@ -7,6 +7,8 @@
 &ИсточникЗначение("КаталогМанифестаНеНайден", "depos.manifest.directory_not_found")
 &ИсточникЗначение("ПакетНеУстановлен", "depos.package.not_installed")
 &ИсточникЗначение("ФорматВыводаНеПоддерживается", "depos.output.format_not_supported")
+&ИсточникЗначение("ПутьВыводаЯвляетсяКаталогом", "depos.output.path_is_directory")
+&ИсточникЗначение("ВыполнениеКомандыНеУдалось", "depos.cli.execution_failed")
 &ИсточникЗначение("ХостыРеестраНеНастроены", "depos.registry.hosts_not_configured")
 &ИсточникЗначение("РеестрНедоступен", "depos.registry.unavailable")
 &ИсточникЗначение("ДоступКРееструЗапрещен", "depos.registry.access_denied")
