@@ -1,0 +1,4612 @@
+[
+  {
+    "name": "published_example_0",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": []
+      }
+    }
+  },
+  {
+    "name": "published_example_1",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "updateCount": 1,
+          "notCheckedCount": 0,
+          "unresolvedCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "published_example_2",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": false,
+        "summary": {
+          "changeCount": 0,
+          "unresolvedCount": 0
+        },
+        "changes": [],
+        "unresolvedDependencies": []
+      }
+    }
+  },
+  {
+    "name": "published_example_3",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "error",
+      "error": {
+        "code": "depos.manifest.restore_failed",
+        "message": "Не удалось восстановить манифест",
+        "details": {
+          "manifestState": "unknown",
+          "manifestPath": "/project/packagedef",
+          "backupPath": "/project/packagedef_backup"
+        }
+      }
+    }
+  },
+  {
+    "name": "unresolved_can_be_eligible",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 1,
+          "notCheckedCount": 0,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": null,
+            "resolutionStatus": "unresolved",
+            "updateAvailable": false,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "resolved_without_update",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "1.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": false,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "no_minimum_resolved",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": null,
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false,
+            "upgradeSkipReason": "noMinimumVersion"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "no_minimum_unresolved",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 1,
+          "notCheckedCount": 0,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": null,
+            "currentMaxVersion": null,
+            "resolvedVersion": null,
+            "resolutionStatus": "unresolved",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false,
+            "upgradeSkipReason": "noMinimumVersion"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "snapshot",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 0,
+          "notCheckedCount": 1,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "SNAPSHOT",
+            "currentMaxVersion": null,
+            "resolvedVersion": null,
+            "resolutionStatus": "notChecked",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false,
+            "upgradeSkipReason": "snapshot"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "snapshot_precedes_maximum",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 0,
+          "notCheckedCount": 1,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "SNAPSHOT",
+            "currentMaxVersion": "3.0",
+            "resolvedVersion": null,
+            "resolutionStatus": "notChecked",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false,
+            "upgradeSkipReason": "snapshot"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "maximum",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 0,
+          "notCheckedCount": 1,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": "3.0",
+            "resolvedVersion": null,
+            "resolutionStatus": "notChecked",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false,
+            "upgradeSkipReason": "maxVersionConstraint"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "maximum_without_minimum",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 0,
+          "notCheckedCount": 1,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": null,
+            "currentMaxVersion": "3.0",
+            "resolvedVersion": null,
+            "resolutionStatus": "notChecked",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false,
+            "upgradeSkipReason": "maxVersionConstraint"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.not_declared",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.not_used_directly",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_used_directly",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_unconfirmed",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_unconfirmed",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "package.not_installed",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "package.not_installed",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "directory": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "package.corrupted",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "package.corrupted",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "directory": "/project/modules/example"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.version_mismatch",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.version_mismatch",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "installedVersion": "3.0",
+              "versionConstraint": "<=2.0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.engine_incompatible",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.engine_incompatible",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "projectEngineVersion": "2.0",
+              "dependencyEngineVersion": "2.2"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_conflict",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_conflict",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_version_constraint",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_version_constraint",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_min_version",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.duplicate_declaration",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.duplicate_declaration",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "declarations": [
+                {
+                  "text": "declaration",
+                  "location": {
+                    "path": "/project/packagedef",
+                    "line": 1
+                  }
+                },
+                {
+                  "text": null,
+                  "location": {
+                    "path": "/project/packagedef"
+                  }
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.development_used_in_production",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.development_used_in_production",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_development_declaration",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_development_declaration",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.production_used_only_in_development",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.production_used_only_in_development",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.obsolete_marker",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.obsolete_marker",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_missing",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_missing",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "add_transitive_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "findings_with_error",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "findings",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "column_with_line",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "C:/project/packagedef",
+                "line": 1,
+                "column": 2
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unc_path",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "//server/share/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "duplicate_error_without_fix",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.duplicate_declaration",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "declarations": [
+                {
+                  "text": "declaration",
+                  "location": {
+                    "path": "/project/packagedef",
+                    "line": 1
+                  }
+                },
+                {
+                  "text": null,
+                  "location": {
+                    "path": "/project/packagedef"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "modified_without_backup",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      }
+    }
+  },
+  {
+    "name": "modified_with_backup",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": [],
+        "backupPath": "/project/backup"
+      }
+    }
+  },
+  {
+    "name": "partial_upgrade",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 1
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": [
+          {
+            "packageName": "missing",
+            "isDev": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "ordinary_error",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "error",
+      "error": {
+        "code": "depos.cli.execution_failed",
+        "message": "Execution failed"
+      }
+    }
+  },
+  {
+    "name": "upgrade_error_with_backup",
+    "valid": true,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "error",
+      "error": {
+        "code": "depos.output.path_is_directory",
+        "message": "Cannot write report",
+        "details": {
+          "backupPath": "/project/backup"
+        }
+      }
+    }
+  },
+  {
+    "name": "resolved_without_version",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": null,
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unresolved_with_version",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 1,
+          "notCheckedCount": 0,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "unresolved",
+            "updateAvailable": false,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unresolved_with_update",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 1,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": null,
+            "resolutionStatus": "unresolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "ineligible_update",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "no_minimum_but_eligible",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": null,
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "not_checked_without_reason",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 0,
+          "notCheckedCount": 1,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": null,
+            "resolutionStatus": "notChecked",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "snapshot_reason_on_resolved",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true,
+            "upgradeSkipReason": "snapshot"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "snapshot_marked_eligible",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "SNAPSHOT",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "no_minimum_reason_with_minimum",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": false,
+            "eligibleForUpgrade": false,
+            "upgradeSkipReason": "noMinimumVersion"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "maximum_marked_resolved",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": "3.0",
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unknown_resolution_status",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 0,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "missing",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unknown_upgrade_reason",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true,
+            "upgradeSkipReason": "other"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "empty_version",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "empty_resolved_version",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "empty_package_name",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "legacy_skip_reason",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true,
+            "skipReason": "snapshot"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.not_declared_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.not_declared_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.not_declared_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.not_declared_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.not_used_directly_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_used_directly",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_unconfirmed_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_unconfirmed",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "package.not_installed_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "package.not_installed",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "directory": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "package.not_installed_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "package.not_installed",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {}
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "package.corrupted_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "package.corrupted",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "directory": "/project/modules/example"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "package.corrupted_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "package.corrupted",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {}
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.version_mismatch_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.version_mismatch",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "installedVersion": "3.0",
+              "versionConstraint": "<=2.0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.version_mismatch_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.version_mismatch",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {}
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.engine_incompatible_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.engine_incompatible",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "projectEngineVersion": "2.0",
+              "dependencyEngineVersion": "2.2"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.engine_incompatible_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.engine_incompatible",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {}
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_conflict_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_conflict",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_conflict_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_conflict",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {}
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_version_constraint_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_version_constraint",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_min_version",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_version_constraint_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_version_constraint",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {},
+            "suggestedFix": {
+              "kind": "remove_min_version",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_version_constraint_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_version_constraint",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_min_version",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_version_constraint_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_version_constraint",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_min_version",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_version_constraint_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_version_constraint",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.duplicate_declaration_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.duplicate_declaration",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "declarations": [
+                {
+                  "text": "declaration",
+                  "location": {
+                    "path": "/project/packagedef",
+                    "line": 1
+                  }
+                },
+                {
+                  "text": null,
+                  "location": {
+                    "path": "/project/packagedef"
+                  }
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.duplicate_declaration_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.duplicate_declaration",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {},
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.duplicate_declaration_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.duplicate_declaration",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "declarations": [
+                {
+                  "text": "declaration",
+                  "location": {
+                    "path": "/project/packagedef",
+                    "line": 1
+                  }
+                },
+                {
+                  "text": null,
+                  "location": {
+                    "path": "/project/packagedef"
+                  }
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.duplicate_declaration_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.duplicate_declaration",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "declarations": [
+                {
+                  "text": "declaration",
+                  "location": {
+                    "path": "/project/packagedef",
+                    "line": 1
+                  }
+                },
+                {
+                  "text": null,
+                  "location": {
+                    "path": "/project/packagedef"
+                  }
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.duplicate_declaration_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 1,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.duplicate_declaration",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "declarations": [
+                {
+                  "text": "declaration",
+                  "location": {
+                    "path": "/project/packagedef",
+                    "line": 1
+                  }
+                },
+                {
+                  "text": null,
+                  "location": {
+                    "path": "/project/packagedef"
+                  }
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.development_used_in_production_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.development_used_in_production",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.development_used_in_production_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.development_used_in_production",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.development_used_in_production_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.development_used_in_production",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.development_used_in_production_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.development_used_in_production",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_development_declaration_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_development_declaration",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_development_declaration_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_development_declaration",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_development_declaration_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_development_declaration",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.redundant_development_declaration_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.redundant_development_declaration",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.production_used_only_in_development_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.production_used_only_in_development",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.production_used_only_in_development_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.production_used_only_in_development",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.production_used_only_in_development_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.production_used_only_in_development",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "change_context",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.production_used_only_in_development_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.production_used_only_in_development",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.obsolete_marker_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.obsolete_marker",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.obsolete_marker_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.obsolete_marker",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.obsolete_marker_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.obsolete_marker",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "remove_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.obsolete_marker_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.obsolete_marker",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_missing_wrong_severity",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_missing",
+            "severity": "warning",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "add_transitive_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_missing_wrong_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_missing",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {},
+            "suggestedFix": {
+              "kind": "add_transitive_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_missing_missing_before",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_missing",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "add_transitive_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_missing_missing_after",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_missing",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "add_transitive_marker",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dependency.transitive_marker_missing_wrong_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 1
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.transitive_marker_missing",
+            "severity": "recommendation",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "conflictType": null,
+              "currentMinVersion": "1.0",
+              "transitiveMinVersion": "2.0",
+              "requirements": [
+                {
+                  "rootDirectDependency": "root",
+                  "requirementSource": "middle",
+                  "versionConstraint": ">=1.0,<=2.0",
+                  "dependencyChain": [
+                    "root",
+                    "middle",
+                    "example"
+                  ]
+                }
+              ]
+            },
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old declaration",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "add_with_old_fragment",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "old",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "add_without_new_fragment",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "column_without_line",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef",
+                "column": 2
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "line_zero",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef",
+                "line": 0
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unknown_diagnostic",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.unknown",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "missing_required_fix",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unexpected_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            },
+            "details": {
+              "directory": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "findings_without_diagnostics",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "findings",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": []
+      }
+    }
+  },
+  {
+    "name": "relative_manifest_path",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "backslash_in_path",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "C:/project\\packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "changes_with_modified_false",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": false,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      }
+    }
+  },
+  {
+    "name": "modified_without_changes",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 0
+        },
+        "changes": [],
+        "unresolvedDependencies": []
+      }
+    }
+  },
+  {
+    "name": "zero_change_count_with_changes",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 0,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      }
+    }
+  },
+  {
+    "name": "backup_without_changes",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": false,
+        "summary": {
+          "changeCount": 0,
+          "unresolvedCount": 0
+        },
+        "changes": [],
+        "unresolvedDependencies": [],
+        "backupPath": "/project/backup"
+      }
+    }
+  },
+  {
+    "name": "restore_failure_without_manifestPath",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "error",
+      "error": {
+        "code": "depos.manifest.restore_failed",
+        "message": "Не удалось восстановить манифест",
+        "details": {
+          "manifestState": "unknown",
+          "backupPath": "/project/packagedef_backup"
+        }
+      }
+    }
+  },
+  {
+    "name": "restore_failure_without_manifestState",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "error",
+      "error": {
+        "code": "depos.manifest.restore_failed",
+        "message": "Не удалось восстановить манифест",
+        "details": {
+          "manifestPath": "/project/packagedef",
+          "backupPath": "/project/packagedef_backup"
+        }
+      }
+    }
+  },
+  {
+    "name": "restore_failure_without_backupPath",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "error",
+      "error": {
+        "code": "depos.manifest.restore_failed",
+        "message": "Не удалось восстановить манифест",
+        "details": {
+          "manifestState": "unknown",
+          "manifestPath": "/project/packagedef"
+        }
+      }
+    }
+  },
+  {
+    "name": "restore_failure_on_check",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "error",
+      "error": {
+        "code": "depos.manifest.restore_failed",
+        "message": "Не удалось восстановить манифест",
+        "details": {
+          "manifestState": "unknown",
+          "manifestPath": "/project/packagedef",
+          "backupPath": "/project/packagedef_backup"
+        }
+      }
+    }
+  },
+  {
+    "name": "unknown_state_on_other_error",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "error",
+      "error": {
+        "code": "depos.cli.execution_failed",
+        "message": "Не удалось восстановить манифест",
+        "details": {
+          "manifestState": "unknown",
+          "manifestPath": "/project/packagedef",
+          "backupPath": "/project/packagedef_backup"
+        }
+      }
+    }
+  },
+  {
+    "name": "removed_hint",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "error",
+      "error": {
+        "code": "depos.cli.execution_failed",
+        "message": "Execution failed",
+        "hint": "Try again"
+      }
+    }
+  },
+  {
+    "name": "empty_error_details",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "error",
+      "error": {
+        "code": "depos.cli.execution_failed",
+        "message": "Execution failed",
+        "details": {}
+      }
+    }
+  },
+  {
+    "name": "data_with_error",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "error",
+      "error": {
+        "code": "depos.cli.execution_failed",
+        "message": "Execution failed"
+      },
+      "data": {}
+    }
+  },
+  {
+    "name": "error_with_success",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      },
+      "error": {
+        "code": "depos.cli.execution_failed",
+        "message": "Execution failed"
+      }
+    }
+  },
+  {
+    "name": "unknown_schema_version",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 2,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      }
+    }
+  },
+  {
+    "name": "unknown_property",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      },
+      "unknown": true
+    }
+  },
+  {
+    "name": "legacy_count",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1,
+          "skippedCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "legacy_version_constraint",
+    "valid": false,
+    "summaryValid": true,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 1,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.version_mismatch",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "details": {
+              "installedVersion": "3.0",
+              "versionConstraint": "<=2.0",
+              "requiredVersion": ">=1.0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "summary_doctor_errorCount",
+    "valid": true,
+    "summaryValid": false,
+    "document": {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 99,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": [
+          {
+            "code": "dependency.not_declared",
+            "severity": "error",
+            "message": "Diagnostic",
+            "packageName": "example",
+            "isDev": false,
+            "locations": [],
+            "suggestedFix": {
+              "kind": "add_declaration",
+              "description": "Suggested action",
+              "location": {
+                "path": "/project/packagedef"
+              },
+              "before": "",
+              "after": "new declaration"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "summary_check_dependencyCount",
+    "valid": true,
+    "summaryValid": false,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 99,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "summary_check_resolvedCount",
+    "valid": true,
+    "summaryValid": false,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 99,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "summary_check_notCheckedCount",
+    "valid": true,
+    "summaryValid": false,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 99,
+          "updateCount": 1
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "summary_check_updateCount",
+    "valid": true,
+    "summaryValid": false,
+    "document": {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "unresolvedCount": 0,
+          "notCheckedCount": 0,
+          "updateCount": 99
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "summary_upgrade_changeCount",
+    "valid": true,
+    "summaryValid": false,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 99,
+          "unresolvedCount": 0
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      }
+    }
+  },
+  {
+    "name": "summary_upgrade_unresolvedCount",
+    "valid": true,
+    "summaryValid": false,
+    "document": {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": true,
+        "summary": {
+          "changeCount": 1,
+          "unresolvedCount": 99
+        },
+        "changes": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "fromMinVersion": "1.0",
+            "toMinVersion": "2.0",
+            "maxVersion": null
+          }
+        ],
+        "unresolvedDependencies": []
+      }
+    }
+  }
+]

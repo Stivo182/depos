@@ -1,0 +1,1516 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Stivo182/depos/schemas/depos-cli-v1.schema.json",
+  "title": "Depos CLI machine contract v1",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/doctorResult"
+    },
+    {
+      "$ref": "#/definitions/checkResult"
+    },
+    {
+      "$ref": "#/definitions/upgradeResult"
+    },
+    {
+      "$ref": "#/definitions/failure"
+    }
+  ],
+  "definitions": {
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:[A-Za-z]:/|/)[^\\\\]*$",
+      "description": "Абсолютный путь с прямыми разделителями (Windows, UNC, POSIX). Файл может отсутствовать.",
+      "examples": [
+        "/project/packagedef",
+        "C:/project/packagedef",
+        "//server/share/packagedef"
+      ]
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Непустое значение или null, если значение отсутствует или неизвестно."
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/definitions/path"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Достоверный номер строки; отсутствие не означает первую строку."
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Достоверный номер колонки; указывается только вместе со строкой."
+        }
+      },
+      "description": "Координаты с единицы. Неизвестные line и column отсутствуют.",
+      "dependencies": {
+        "column": [
+          "line"
+        ]
+      }
+    },
+    "suggestedFix": {
+      "type": "object",
+      "required": [
+        "kind",
+        "description",
+        "location",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "add_declaration",
+            "remove_declaration",
+            "change_context",
+            "remove_min_version",
+            "add_transitive_marker",
+            "remove_marker"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Пояснение действия для человека; не дублирует текст after."
+        },
+        "location": {
+          "$ref": "#/definitions/location"
+        },
+        "before": {
+          "type": "string",
+          "description": "Исходный фрагмент объявления; пустая строка только при добавлении."
+        },
+        "after": {
+          "type": "string",
+          "description": "Предлагаемый фрагмент объявления; пустая строка только при удалении."
+        }
+      },
+      "description": "Рекомендация для проверки перед применением. before и after содержат фрагменты объявления.",
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "add_declaration"
+            },
+            "before": {
+              "const": ""
+            },
+            "after": {
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "remove_declaration"
+            },
+            "before": {
+              "minLength": 1
+            },
+            "after": {
+              "const": ""
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "change_context",
+                "remove_min_version",
+                "add_transitive_marker",
+                "remove_marker"
+              ]
+            },
+            "before": {
+              "minLength": 1
+            },
+            "after": {
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "rootDirectDependency",
+        "requirementSource",
+        "versionConstraint",
+        "dependencyChain"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rootDirectDependency": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Корневая прямая зависимость, через которую пришло требование."
+        },
+        "requirementSource": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Имя пакета, объявившего требование; null, если неизвестно."
+        },
+        "versionConstraint": {
+          "$ref": "#/definitions/versionConstraint"
+        },
+        "dependencyChain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Порядок пакетов от корневой зависимости к пакету диагностики."
+        }
+      }
+    },
+    "versionDetails": {
+      "type": "object",
+      "required": [
+        "installedVersion",
+        "versionConstraint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "installedVersion": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "versionConstraint": {
+          "$ref": "#/definitions/versionConstraint"
+        }
+      }
+    },
+    "engineDetails": {
+      "type": "object",
+      "required": [
+        "projectEngineVersion",
+        "dependencyEngineVersion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "projectEngineVersion": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Минимальная версия OneScript, объявленная проектом."
+        },
+        "dependencyEngineVersion": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Минимальная версия OneScript, требуемая зависимостью."
+        }
+      }
+    },
+    "directoryDetails": {
+      "type": "object",
+      "required": [
+        "directory"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "directory": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "requirementsDetails": {
+      "type": "object",
+      "required": [
+        "conflictType",
+        "currentMinVersion",
+        "transitiveMinVersion",
+        "requirements"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "conflictType": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "currentMinVersion": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "transitiveMinVersion": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/requirement"
+          }
+        }
+      }
+    },
+    "duplicateDeclaration": {
+      "type": "object",
+      "required": [
+        "text",
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "location": {
+          "$ref": "#/definitions/location"
+        }
+      }
+    },
+    "duplicateDetails": {
+      "type": "object",
+      "required": [
+        "declarations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "declarations": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/duplicateDeclaration"
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "packageName",
+        "isDev",
+        "locations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "recommendation"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Локализованный заголовок диагностики. Для обработки используйте code."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Дополнительное локализованное пояснение, если оно имеется."
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isDev": {
+          "type": "boolean"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/location"
+          },
+          "description": "Известные места диагностики; массив может быть пустым."
+        },
+        "suggestedFix": {
+          "$ref": "#/definitions/suggestedFix"
+        },
+        "details": {
+          "type": "object",
+          "description": "Структурированные сведения, зависящие от code."
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.not_declared"
+            },
+            "severity": {
+              "const": "error"
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "add_declaration"
+                }
+              }
+            }
+          },
+          "required": [
+            "suggestedFix"
+          ],
+          "not": {
+            "required": [
+              "details"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.not_used_directly"
+            },
+            "severity": {
+              "const": "warning"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "details"
+                ]
+              },
+              {
+                "required": [
+                  "suggestedFix"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.transitive_marker_unconfirmed"
+            },
+            "severity": {
+              "const": "warning"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "details"
+                ]
+              },
+              {
+                "required": [
+                  "suggestedFix"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "package.not_installed"
+            },
+            "severity": {
+              "const": "error"
+            },
+            "details": {
+              "$ref": "#/definitions/directoryDetails"
+            }
+          },
+          "not": {
+            "required": [
+              "suggestedFix"
+            ]
+          },
+          "required": [
+            "details"
+          ]
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "package.corrupted"
+            },
+            "severity": {
+              "const": "error"
+            },
+            "details": {
+              "$ref": "#/definitions/directoryDetails"
+            }
+          },
+          "not": {
+            "required": [
+              "suggestedFix"
+            ]
+          },
+          "required": [
+            "details"
+          ]
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.version_mismatch"
+            },
+            "severity": {
+              "const": "error"
+            },
+            "details": {
+              "$ref": "#/definitions/versionDetails"
+            }
+          },
+          "not": {
+            "required": [
+              "suggestedFix"
+            ]
+          },
+          "required": [
+            "details"
+          ]
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.engine_incompatible"
+            },
+            "severity": {
+              "const": "error"
+            },
+            "details": {
+              "$ref": "#/definitions/engineDetails"
+            }
+          },
+          "not": {
+            "required": [
+              "suggestedFix"
+            ]
+          },
+          "required": [
+            "details"
+          ]
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.transitive_conflict"
+            },
+            "severity": {
+              "const": "error"
+            },
+            "details": {
+              "$ref": "#/definitions/requirementsDetails"
+            }
+          },
+          "not": {
+            "required": [
+              "suggestedFix"
+            ]
+          },
+          "required": [
+            "details"
+          ]
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.redundant_version_constraint"
+            },
+            "severity": {
+              "const": "recommendation"
+            },
+            "details": {
+              "$ref": "#/definitions/requirementsDetails"
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "remove_min_version"
+                }
+              }
+            }
+          },
+          "required": [
+            "details"
+          ]
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.duplicate_declaration"
+            },
+            "severity": {
+              "enum": [
+                "error",
+                "warning"
+              ]
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "remove_declaration"
+                }
+              }
+            },
+            "details": {
+              "$ref": "#/definitions/duplicateDetails"
+            }
+          },
+          "required": [
+            "details"
+          ]
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.development_used_in_production"
+            },
+            "severity": {
+              "const": "error"
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "change_context"
+                }
+              }
+            }
+          },
+          "not": {
+            "required": [
+              "details"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.redundant_development_declaration"
+            },
+            "severity": {
+              "const": "recommendation"
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "remove_declaration"
+                }
+              }
+            }
+          },
+          "not": {
+            "required": [
+              "details"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.production_used_only_in_development"
+            },
+            "severity": {
+              "const": "recommendation"
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "change_context"
+                }
+              }
+            }
+          },
+          "not": {
+            "required": [
+              "details"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.obsolete_marker"
+            },
+            "severity": {
+              "const": "recommendation"
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "remove_marker"
+                }
+              }
+            }
+          },
+          "not": {
+            "required": [
+              "details"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "code": {
+              "const": "dependency.transitive_marker_missing"
+            },
+            "severity": {
+              "const": "recommendation"
+            },
+            "details": {
+              "$ref": "#/definitions/requirementsDetails"
+            },
+            "suggestedFix": {
+              "properties": {
+                "kind": {
+                  "const": "add_transitive_marker"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "summaryDoctor": {
+      "type": "object",
+      "required": [
+        "errorCount",
+        "warningCount",
+        "recommendationCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errorCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warningCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recommendationCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Сводка по массивам после фильтрации."
+    },
+    "doctorData": {
+      "type": "object",
+      "required": [
+        "manifestPath",
+        "summary",
+        "diagnostics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "$ref": "#/definitions/path"
+        },
+        "summary": {
+          "$ref": "#/definitions/summaryDoctor"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/diagnostic"
+          }
+        }
+      }
+    },
+    "checkDependency": {
+      "type": "object",
+      "required": [
+        "packageName",
+        "isDev",
+        "currentMinVersion",
+        "currentMaxVersion",
+        "resolvedVersion",
+        "resolutionStatus",
+        "updateAvailable",
+        "eligibleForUpgrade"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "packageName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isDev": {
+          "type": "boolean"
+        },
+        "currentMinVersion": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "currentMaxVersion": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "resolvedVersion": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Найденная целевая версия пакета. Для unresolved и notChecked всегда null."
+        },
+        "resolutionStatus": {
+          "enum": [
+            "resolved",
+            "unresolved",
+            "notChecked"
+          ],
+          "description": "resolved: найдена версия; unresolved: не найдена; notChecked: поиск пропущен."
+        },
+        "updateAvailable": {
+          "type": "boolean",
+          "description": "Найдена более новая минимальная версия, и объявление допускает обновление."
+        },
+        "eligibleForUpgrade": {
+          "type": "boolean",
+          "description": "Разрешено объявлением; найденная версия не гарантируется. true допустимо при unresolved."
+        },
+        "upgradeSkipReason": {
+          "enum": [
+            "snapshot",
+            "noMinimumVersion",
+            "maxVersionConstraint"
+          ],
+          "description": "Причина запрета обновления. noMinimumVersion возможна при resolved и unresolved."
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "resolutionStatus": {
+                  "const": "resolved"
+                },
+                "resolvedVersion": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "resolutionStatus": {
+                  "enum": [
+                    "unresolved",
+                    "notChecked"
+                  ]
+                },
+                "resolvedVersion": {
+                  "type": "null"
+                },
+                "updateAvailable": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "currentMinVersion": {
+                  "const": "SNAPSHOT"
+                },
+                "resolutionStatus": {
+                  "const": "notChecked"
+                },
+                "eligibleForUpgrade": {
+                  "const": false
+                },
+                "updateAvailable": {
+                  "const": false
+                },
+                "upgradeSkipReason": {
+                  "const": "snapshot"
+                }
+              },
+              "required": [
+                "upgradeSkipReason"
+              ]
+            },
+            {
+              "properties": {
+                "currentMinVersion": {
+                  "not": {
+                    "const": "SNAPSHOT"
+                  }
+                },
+                "currentMaxVersion": {
+                  "type": "string"
+                },
+                "resolutionStatus": {
+                  "const": "notChecked"
+                },
+                "eligibleForUpgrade": {
+                  "const": false
+                },
+                "updateAvailable": {
+                  "const": false
+                },
+                "upgradeSkipReason": {
+                  "const": "maxVersionConstraint"
+                }
+              },
+              "required": [
+                "upgradeSkipReason"
+              ]
+            },
+            {
+              "properties": {
+                "currentMinVersion": {
+                  "type": "null"
+                },
+                "currentMaxVersion": {
+                  "type": "null"
+                },
+                "resolutionStatus": {
+                  "enum": [
+                    "resolved",
+                    "unresolved"
+                  ]
+                },
+                "eligibleForUpgrade": {
+                  "const": false
+                },
+                "updateAvailable": {
+                  "const": false
+                },
+                "upgradeSkipReason": {
+                  "const": "noMinimumVersion"
+                }
+              },
+              "required": [
+                "upgradeSkipReason"
+              ]
+            },
+            {
+              "properties": {
+                "currentMinVersion": {
+                  "type": "string",
+                  "not": {
+                    "const": "SNAPSHOT"
+                  }
+                },
+                "currentMaxVersion": {
+                  "type": "null"
+                },
+                "resolutionStatus": {
+                  "enum": [
+                    "resolved",
+                    "unresolved"
+                  ]
+                },
+                "eligibleForUpgrade": {
+                  "const": true
+                }
+              },
+              "not": {
+                "required": [
+                  "upgradeSkipReason"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "summaryCheck": {
+      "type": "object",
+      "required": [
+        "dependencyCount",
+        "resolvedCount",
+        "updateCount",
+        "notCheckedCount",
+        "unresolvedCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dependencyCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Длина dependencies; равна resolvedCount + unresolvedCount + notCheckedCount."
+        },
+        "resolvedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "updateCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Число элементов dependencies с updateAvailable = true."
+        },
+        "notCheckedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Число зависимостей со статусом notChecked."
+        },
+        "unresolvedCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Сводка по массивам после фильтрации."
+    },
+    "checkData": {
+      "type": "object",
+      "required": [
+        "manifestPath",
+        "engineVersion",
+        "target",
+        "summary",
+        "dependencies"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "$ref": "#/definitions/path"
+        },
+        "engineVersion": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Целевой OneScript для подбора пакетов; null: без ограничения. Не обязательно текущий движок."
+        },
+        "target": {
+          "enum": [
+            "latest",
+            "minor",
+            "patch"
+          ],
+          "description": "Стратегия поиска целевой версии: latest, minor или patch."
+        },
+        "summary": {
+          "$ref": "#/definitions/summaryCheck"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/checkDependency"
+          }
+        }
+      }
+    },
+    "upgradeChange": {
+      "type": "object",
+      "required": [
+        "packageName",
+        "isDev",
+        "fromMinVersion",
+        "toMinVersion",
+        "maxVersion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "packageName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isDev": {
+          "type": "boolean"
+        },
+        "fromMinVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toMinVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxVersion": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Сохраняемая верхняя граница. Сейчас обновляются только зависимости без неё: null."
+        }
+      }
+    },
+    "unresolvedDependency": {
+      "type": "object",
+      "required": [
+        "packageName",
+        "isDev"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "packageName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isDev": {
+          "type": "boolean"
+        }
+      }
+    },
+    "summaryUpgrade": {
+      "type": "object",
+      "required": [
+        "changeCount",
+        "unresolvedCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "changeCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolvedCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Сводка по массивам после фильтрации."
+    },
+    "upgradeData": {
+      "type": "object",
+      "required": [
+        "manifestPath",
+        "engineVersion",
+        "modified",
+        "summary",
+        "changes",
+        "unresolvedDependencies"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "manifestPath": {
+          "$ref": "#/definitions/path"
+        },
+        "engineVersion": {
+          "$ref": "#/definitions/nullableString",
+          "description": "Целевой OneScript для подбора пакетов; null: без ограничения. Не обязательно текущий движок."
+        },
+        "modified": {
+          "type": "boolean",
+          "description": "Минимальные версии повышены; changes содержит хотя бы один элемент."
+        },
+        "summary": {
+          "$ref": "#/definitions/summaryUpgrade"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/upgradeChange"
+          }
+        },
+        "unresolvedDependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/unresolvedDependency"
+          }
+        },
+        "backupPath": {
+          "$ref": "#/definitions/path",
+          "description": "Путь к сохранённой копии при --backup и наличии изменений; иначе поле отсутствует."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "modified": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "changes": {
+                "minItems": 1
+              },
+              "summary": {
+                "properties": {
+                  "changeCount": {
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "changes": {
+                "maxItems": 0
+              },
+              "summary": {
+                "properties": {
+                  "changeCount": {
+                    "const": 0
+                  }
+                }
+              }
+            },
+            "not": {
+              "required": [
+                "backupPath"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "doctorResult": {
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "command": {
+          "const": "doctor"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "findings"
+          ],
+          "description": "findings: ошибки при --strict. Без --strict даже при ошибках возвращается ok."
+        },
+        "data": {
+          "$ref": "#/definitions/doctorData"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "command",
+        "status",
+        "data"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "findings"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "summary": {
+                    "properties": {
+                      "errorCount": {
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  "diagnostics": {
+                    "contains": {
+                      "properties": {
+                        "severity": {
+                          "const": "error"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "type": "object",
+      "additionalProperties": false
+    },
+    "checkResult": {
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "command": {
+          "const": "check"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/definitions/checkData"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "command",
+        "status",
+        "data"
+      ],
+      "type": "object",
+      "additionalProperties": false
+    },
+    "upgradeResult": {
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "command": {
+          "const": "upgrade"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/definitions/upgradeData"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "command",
+        "status",
+        "data"
+      ],
+      "type": "object",
+      "additionalProperties": false
+    },
+    "errorDetails": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "manifestState": {
+          "const": "unknown",
+          "description": "Восстановление не удалось; требуется проверить манифест и резервную копию."
+        },
+        "manifestPath": {
+          "$ref": "#/definitions/path"
+        },
+        "backupPath": {
+          "$ref": "#/definitions/path"
+        }
+      },
+      "minProperties": 1
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.]+$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "$ref": "#/definitions/errorDetails"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "depos.manifest.restore_failed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "details"
+            ],
+            "properties": {
+              "details": {
+                "required": [
+                  "manifestState",
+                  "manifestPath",
+                  "backupPath"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "details": {
+                "not": {
+                  "required": [
+                    "manifestState"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "failure": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "command",
+        "status",
+        "error"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "command": {
+          "enum": [
+            "doctor",
+            "check",
+            "upgrade"
+          ]
+        },
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "$ref": "#/definitions/error"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "error": {
+                "properties": {
+                  "code": {
+                    "const": "depos.manifest.restore_failed"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "command": {
+                "const": "upgrade"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "error": {
+                "required": [
+                  "details"
+                ],
+                "properties": {
+                  "details": {
+                    "required": [
+                      "backupPath"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "command": {
+                "const": "upgrade"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "versionConstraint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Ограничение версии: >=X, <=Y или >=X,<=Y. null: без ограничения. Строковый синтаксис расширяем.",
+      "examples": [
+        ">=1.0,<=2.0",
+        ">=1.5",
+        "<=3.0",
+        null
+      ]
+    }
+  },
+  "examples": [
+    {
+      "schemaVersion": 1,
+      "command": "doctor",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "summary": {
+          "errorCount": 0,
+          "warningCount": 0,
+          "recommendationCount": 0
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "command": "check",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "target": "latest",
+        "summary": {
+          "dependencyCount": 1,
+          "resolvedCount": 1,
+          "updateCount": 1,
+          "notCheckedCount": 0,
+          "unresolvedCount": 0
+        },
+        "dependencies": [
+          {
+            "packageName": "example",
+            "isDev": false,
+            "currentMinVersion": "1.0",
+            "currentMaxVersion": null,
+            "resolvedVersion": "2.0",
+            "resolutionStatus": "resolved",
+            "updateAvailable": true,
+            "eligibleForUpgrade": true
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "ok",
+      "data": {
+        "manifestPath": "/project/packagedef",
+        "engineVersion": null,
+        "modified": false,
+        "summary": {
+          "changeCount": 0,
+          "unresolvedCount": 0
+        },
+        "changes": [],
+        "unresolvedDependencies": []
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "command": "upgrade",
+      "status": "error",
+      "error": {
+        "code": "depos.manifest.restore_failed",
+        "message": "Не удалось восстановить манифест",
+        "details": {
+          "manifestState": "unknown",
+          "manifestPath": "/project/packagedef",
+          "backupPath": "/project/packagedef_backup"
+        }
+      }
+    }
+  ],
+  "description": "JSON при --format json. Коды: ok = 0, findings = 1, error = 2. Справка и разбор CLI вне контракта."
+}
